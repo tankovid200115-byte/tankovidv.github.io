@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Репетитор по биологии. Подготовка к ЕГЭ и ОГЭ. Учитель высшей категории, эксперт ЕГЭ, 27 лет опыта.">
+    <title>Репетитор по биологии | Подготовка к ЕГЭ и ОГЭ | Учитель высшей категории</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --bg: #fafaf9;
+            --bg-warm: #fef7ed;
+            --card: #ffffff;
+            --text: #1c1917;
+            --text-light: #57534e;
+            --text-muted: #a8a29e;
+            --border: #e7e5e4;
+            --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.04);
+            --shadow: 0 10px 30px rgba(28, 25, 23, 0.08);
+            --shadow-lg: 0 20px 60px rgba(28, 25, 23, 0.12);
+            --gradient-soft: linear-gradient(135deg, #d1fae5 0%, #ede9fe 100%);
+            --gradient-warm: linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%);
+            --gradient-primary: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Decorative Background Blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary-light);
+            animation: floatBlob 20s ease-in-out infinite;
+        }
+
+        .blob-2 {
+            bottom: 20%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: #ede9fe;
+            animation: floatBlob 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(250, 250, 249, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--text);
+            color: white !important;
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: all 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0 6rem;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero h1 .handwritten {
+            font-family: 'Caveat', cursive;
+            color: var(--accent);
+            -webkit-text-fill-color: var(--accent);
+            font-size: 1.1em;
+            transform: rotate(-2deg);
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 520px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--card);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .trust-avatars {
+            display: flex;
+        }
+
+        .trust-avatars span {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gradient-soft);
+            border: 3px solid var(--bg);
+            margin-left: -10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .trust-avatars span:first-child {
+            margin-left: 0;
+        }
+
+        /* Hero Image */
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-photo-wrapper {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+            background: var(--gradient-soft);
+        }
+
+        .hero-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-sticker {
+            position: absolute;
+            background: var(--card);
+            padding: 1rem 1.25rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .sticker-1 {
+            top: 8%;
+            left: -8%;
+            animation: floatSticker 4s ease-in-out infinite;
+        }
+
+        .sticker-2 {
+            bottom: 12%;
+            right: -8%;
+            animation: floatSticker 4s ease-in-out infinite 2s;
+        }
+
+        .sticker-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .sticker-1 .sticker-icon {
+            background: var(--accent-light);
+        }
+
+        .sticker-2 .sticker-icon {
+            background: var(--primary-light);
+        }
+
+        .sticker-text strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .sticker-text span {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Section Base */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--card);
+            border-radius: 40px;
+            margin: 0 1.5rem;
+            padding: 5rem 3rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-photo {
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: var(--shadow);
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-badge-float {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gradient-warm);
+            padding: 1.25rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .about-badge-float .emoji {
+            font-size: 2rem;
+        }
+
+        .about-badge-float strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .about-badge-float span {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .about-content h2 {
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .about-content .signature {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-top: 1.5rem;
+            transform: rotate(-3deg);
+            display: inline-block;
+        }
+
+        .credentials {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .credential {
+            background: var(--bg);
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid var(--border);
+        }
+
+        .credential-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .credential-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* For Whom Section */
+        .for-whom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .whom-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .whom-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .whom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+
+        .whom-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .whom-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .whom-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .whom-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .whom-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--bg-warm);
+            border-radius: 40px;
+            margin: 0 1.5rem;
+            padding: 5rem 3rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 24px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .step p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Program Section */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .program-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .program-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .program-card:nth-child(1) .program-icon { background: #d1fae5; }
+        .program-card:nth-child(2) .program-icon { background: #ede9fe; }
+        .program-card:nth-child(3) .program-icon { background: #fce7f3; }
+        .program-card:nth-child(4) .program-icon { background: #fef3c7; }
+        .program-card:nth-child(5) .program-icon { background: #dbeafe; }
+        .program-card:nth-child(6) .program-icon { background: #fee2e2; }
+
+        .program-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .program-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .program-card li {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding: 0.3rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .program-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Results Section */
+        .results {
+            background: var(--card);
+            border-radius: 40px;
+            margin: 0 1.5rem;
+            padding: 5rem 3rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .result-card {
+            background: var(--bg);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow);
+        }
+
+        .result-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .review-quote {
+            font-size: 3rem;
+            color: var(--primary-light);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-family: serif;
+        }
+
+        .review-text {
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .review-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .review-role {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .review-stars {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--card);
+            padding: 2.5rem 2rem;
+            border-radius: 28px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+            transform: scale(1.02);
+        }
+
+        .pricing-card.featured::before {
+            content: '⭐ Выгодно';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.4rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        .pricing-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .pricing-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            background: var(--text);
+            color: white;
+            padding: 0.9rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .pricing-card.featured .pricing-btn {
+            background: var(--gradient-primary);
+        }
+
+        .pricing-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card);
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary-light);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+            user-select: none;
+        }
+
+        .faq-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-body {
+            padding: 0 2rem 1.5rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--gradient-primary);
+            border-radius: 40px;
+            margin: 0 1.5rem 5rem;
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 40px 40px;
+            opacity: 0.5;
+        }
+
+        .cta-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--primary-dark);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-note {
+            margin-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card);
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-about p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            max-width: 400px;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.3rem 0;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-grid, .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-image {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .about, .how-it-works, .results, .cta-section {
+                margin: 0 1rem;
+                padding: 3.5rem 1.5rem;
+                border-radius: 28px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+
+            .credentials {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-sticker {
+                display: none;
+            }
+
+            .about-badge-float {
+                right: 10px;
+                bottom: -10px;
+                padding: 0.75rem 1rem;
+            }
+
+            .about-badge-float .emoji {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Background -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🌿</div>
+                <span>Биология с [Имя]</span>
+            </a>
+            <div class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#program">Программа</a>
+                <a href="#pricing">Цены</a>
+                <a href="#contact" class="nav-cta">Записаться</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        🏆 Учитель года Камчатки 2010 · Эксперт ЕГЭ
+                    </div>
+                    <h1>
+                        Биология <span class="handwritten">без зубрёжки</span><br>
+                        с <span class="highlight">учителем-экспертом</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Помогаю ученикам 9–11 классов сдать ЕГЭ и ОГЭ на высокие баллы — 
+                        не зазубривая параграфы, а понимая, как устроена живая природа.
+                    </p>
+                    <div class="hero-features">
+                        <div class="hero-feature">🎓 27 лет опыта</div>
+                        <div class="hero-feature">⭐ Высшая категория</div>
+                        <div class="hero-feature">🔬 Эксперт предметной комиссии</div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            Записаться на пробный урок →
+                        </a>
+                        <a href="#program" class="btn btn-secondary">
+                            📚 Смотреть программу
+                        </a>
+                    </div>
+                    <div class="hero-trust">
+                        <div class="trust-avatars">
+                            <span>👩‍🎓</span>
+                            <span>👨‍🎓</span>
+                            <span>👩‍🎓</span>
+                            <span>👨‍🎓</span>
+                        </div>
+                        <span>Более 500 учеников уже сдали экзамены</span>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-photo-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=750&fit=crop" alt="Репетитор по биологии">
+                    </div>
+                    <div class="hero-sticker sticker-1">
+                        <div class="sticker-icon">🏆</div>
+                        <div class="sticker-text">
+                            <strong>Учитель года</strong>
+                            <span>Камчатки 2010</span>
+                        </div>
+                    </div>
+                    <div class="hero-sticker sticker-2">
+                        <div class="sticker-icon">🎯</div>
+                        <div class="sticker-text">
+                            <strong>90+ баллов</strong>
+                            <span>средний результат</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <div class="about reveal" id="about">
+        <div class="about-grid">
+            <div class="about-image">
+                <div class="about-photo">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=600&fit=crop" alt="Преподаватель">
+                </div>
+                <div class="about-badge-float">
+                    <div class="emoji">📚</div>
+                    <div>
+                        <strong>27 лет</strong>
+                        <span>в преподавании</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-tag">👋 Знакомство</span>
+                <h2>Привет! Меня зовут [Имя Фамилия]</h2>
+                <p>
+                    Я учитель биологии высшей категории с 27-летним стажем. 
+                    Победитель конкурса «Учитель года Камчатки» (2010), участник всероссийского конкурса «Учитель года России».
+                </p>
+                <p>
+                    Работаю экспертом предметной комиссии ЕГЭ по биологии — проверяю работы выпускников 
+                    и знаю изнутри, как оцениваются ответы и где ученики чаще всего теряют баллы.
+                </p>
+                <p>
+                    <strong>Моя главная идея:</strong> биология — это не набор терминов, которые нужно вызубрить. 
+                    Это наука о жизни. Когда ты понимаешь логику процессов — всё запоминается само собой.
+                </p>
+                <div class="signature">— С любовью к каждому ученику</div>
+                <div class="credentials">
+                    <div class="credential">
+                        <div class="credential-icon">🎓</div>
+                        <div class="credential-text">ДВГПИ, биология</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-icon">⭐</div>
+                        <div class="credential-text">Высшая категория</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-icon">🏆</div>
+                        <div class="credential-text">Учитель года 2010</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-icon">🔬</div>
+                        <div class="credential-text">Эксперт ЕГЭ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- For Whom Section -->
+    <section class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">🎯 Для кого</span>
+                <h2>Кому подойдут мои занятия</h2>
+                <p>Работаю с учениками разных уровней — от тех, кто только начинает, до тех, кто целится в топ-вузы</p>
+            </div>
+            <div class="for-whom-grid">
+                <div class="whom-card">
+                    <span class="whom-emoji">📗</span>
+                    <h3>9 класс: подготовка к ОГЭ</h3>
+                    <p>Разберём все темы школьной программы и научимся решать задания экзамена без стресса.</p>
+                    <span class="whom-tag">ОГЭ · 5-9 класс</span>
+                </div>
+                <div class="whom-card">
+                    <span class="whom-emoji">📘</span>
+                    <h3>10–11 класс: ЕГЭ на максимум</h3>
+                    <p>Глубокая подготовка ко всем частям экзамена. Особое внимание — сложной части 2 и генетике.</p>
+                    <span class="whom-tag">ЕГЭ · 10-11 класс</span>
+                </div>
+                <div class="whom-card">
+                    <span class="whom-emoji">🏅</span>
+                    <h3>Олимпиады и поступление в медвуз</h3>
+                    <p>Для тех, кто мечтает стать врачом или биологом. Готовим к олимпиадам и профильным экзаменам.</p>
+                    <span class="whom-tag">Олимпиады · ДВИ</span>
+                </div>
+                <div class="whom-card">
+                    <span class="whom-emoji">🌱</span>
+                    <h3>Подтянуть школьную программу</h3>
+                    <p>Если биология даётся тяжело — помогу разобраться в темах, полюбить предмет и поднять оценки.</p>
+                    <span class="whom-tag">5-11 класс</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <div class="how-it-works reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">✨ Как это работает</span>
+                <h2>Как проходят занятия</h2>
+                <p>Удобный формат — онлайн или очно. Каждое занятие строится под конкретного ученика</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Бесплатная диагностика</h3>
+                    <p>Знакомимся, определяем уровень, цели и составляем индивидуальный план подготовки.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Понятные уроки</h3>
+                    <p>Объясняю сложные темы простыми словами. Использую схемы, аналогии и реальные примеры.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Практика и разбор</h3>
+                    <p>Решаем задания формата ЕГЭ/ОГЭ. Разбираем каждую ошибку и учимся на ней.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Между занятиями можно задать вопрос в мессенджере — отвечаю в течение дня.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Program Section -->
+    <section class="reveal" id="program">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">📚 Программа</span>
+                <h2>Что мы будем изучать</h2>
+                <p>Полное покрытие кодификатора ЕГЭ и ОГЭ с акцентом на сложные темы</p>
+            </div>
+            <div class="program-grid">
+                <div class="program-card">
+                    <div class="program-icon">🔬</div>
+                    <h3>Биология клетки</h3>
+                    <ul>
+                        <li>Биохимия клетки</li>
+                        <li>Строение клетки</li>
+                        <li>Фотосинтез и дыхание</li>
+                        <li>Митоз и мейоз</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🧬</div>
+                    <h3>Генетика</h3>
+                    <ul>
+                        <li>Законы Менделя</li>
+                        <li>Молекулярная биология</li>
+                        <li>Генетические задачи</li>
+                        <li>Мутации и изменчивость</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🧠</div>
+                    <h3>Организм человека</h3>
+                    <ul>
+                        <li>Системы органов</li>
+                        <li>Нервная система</li>
+                        <li>Иммунитет</li>
+                        <li>Размножение</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🌍</div>
+                    <h3>Эволюция и экология</h3>
+                    <ul>
+                        <li>Теория эволюции</li>
+                        <li>Естественный отбор</li>
+                        <li>Экология систем</li>
+                        <li>Биосфера</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🌿</div>
+                    <h3>Ботаника и зоология</h3>
+                    <ul>
+                        <li>Царства растений</li>
+                        <li>Царства животных</li>
+                        <li>Систематика</li>
+                        <li>Сравнительная анатомия</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🎯</div>
+                    <h3>Тренинг ЕГЭ</h3>
+                    <ul>
+                        <li>Все типы заданий части 2</li>
+                        <li>Стратегия экзамена</li>
+                        <li>Работа над ошибками</li>
+                        <li>Пробные экзамены</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <div class="results reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">📈 Результаты</span>
+                <h2>Мои ученики сдали экзамены</h2>
+                <p>За 27 лет работы я подготовила сотни выпускников. Вот несколько цифр</p>
+            </div>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-number">500+</div>
+                    <div class="result-label">учеников подготовлено</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">90+</div>
+                    <div class="result-label">средний балл на ЕГЭ</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">95%</div>
+                    <div class="result-label">поступили на бюджет</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">27</div>
+                    <div class="result-label">лет преподавания</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">💬 Отзывы</span>
+                <h2>Что говорят ученики и родители</h2>
+                <p>Самое ценное для меня — видеть, как ученики влюбляются в биологию</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-quote">"</div>
+                    <p class="review-text">
+                        Готовилась к ЕГЭ с нуля, на пробнике было 54 балла. После года занятий сдала на 92! 
+                        [Имя Отчество] объясняет так, что даже генетика стала понятной. Спасибо огромное!
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar">А</div>
+                        <div>
+                            <div class="review-name">Анна, 11 класс</div>
+                            <div class="review-role">ЕГЭ 2024 · 92 балла</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-quote">"</div>
+                    <p class="review-text">
+                        Дочь занималась с репетиторами до этого — результата не было. 
+                        Здесь за полгода прогресс огромный. Главное — ребёнок сам стал заниматься с удовольствием!
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar">Е</div>
+                        <div>
+                            <div class="review-name">Елена Викторовна</div>
+                            <div class="review-role">мама ученицы 10 класса</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-quote">"</div>
+                    <p class="review-text">
+                        Поступил в Сеченовку благодаря подготовке у [Имя Отчество]. 
+                        Она не просто натаскивает на экзамен — учит понимать предмет. Это совсем другой уровень.
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar">Д</div>
+                        <div>
+                            <div class="review-name">Дмитрий</div>
+                            <div class="review-role">студент 1 курса Сеченовки</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="reveal" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">💰 Стоимость</span>
+                <h2>Прозрачные цены</h2>
+                <p>Выбирайте удобный формат. Первый урок — бесплатно, чтобы мы могли познакомиться</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Разовое занятие</div>
+                    <div class="pricing-desc">Попробовать формат</div>
+                    <div class="pricing-price">2 000 ₽ <span>/ 60 мин</span></div>
+                    <div class="pricing-note">Оплата по мере занятий</div>
+                    <ul class="pricing-features">
+                        <li>Индивидуальный урок</li>
+                        <li>Конспект после занятия</li>
+                        <li>Домашнее задание</li>
+                        <li>Поддержка в мессенджере</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="scrollToContact()">Записаться</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-name">Пакет «8 занятий»</div>
+                    <div class="pricing-desc">Самый популярный</div>
+                    <div class="pricing-price">1 700 ₽ <span>/ 60 мин</span></div>
+                    <div class="pricing-note">13 600 ₽ за пакет · экономия 2 400 ₽</div>
+                    <ul class="pricing-features">
+                        <li>8 индивидуальных уроков</li>
+                        <li>Авторские конспекты</li>
+                        <li>Проверка домашних заданий</li>
+                        <li>Пробный экзамен</li>
+                        <li>Поддержка 24/7</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="scrollToContact()">Записаться</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name">Пакет «Месяц»</div>
+                    <div class="pricing-desc">Интенсивная подготовка</div>
+                    <div class="pricing-price">1 500 ₽ <span>/ 60 мин</span></div>
+                    <div class="pricing-note">24 000 ₽ за 16 занятий</div>
+                    <ul class="pricing-features">
+                        <li>16 индивидуальных уроков</li>
+                        <li>Все материалы курса</li>
+                        <li>Проверка домашних заданий</li>
+                        <li>2 пробных экзамена</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="scrollToContact()">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">❓ Вопросы</span>
+                <h2>Частые вопросы</h2>
+                <p>Если не нашли ответ — напишите мне, отвечу лично</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как проходит первое занятие?</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-body">
+                            Первое занятие — бесплатное и длится 30 минут. Мы знакомимся, я провожу небольшую диагностику, 
+                            чтобы понять текущий уровень, и вместе с вами составляю план подготовки. Никакого давления — 
+                            просто разговор о том, как лучше достичь вашей цели.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Подойдёт ли, если у меня сейчас низкий балл?</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-body">
+                            Конечно! Я работаю с учениками любого уровня. Главное — желание заниматься. 
+                            Мы начнём с базы и постепенно дойдём до сложных тем. У меня были ученики, 
+                            которые начинали с 40 баллов и сдавали на 85+.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Онлайн или оффлайн?</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-body">
+                            Работаю в обоих форматах. Онлайн — через Zoom или Skype с интерактивной доской. 
+                            Очно — у меня в кабинете (если вы из нашего города). 
+                            По эффективности форматы равноценны — выбирайте, как вам удобнее.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Сколько раз в неделю нужно заниматься?</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-body">
+                            Оптимально — 2 раза в неделю по 60 минут. Это позволяет поддерживать темп 
+                            и не перегружаться. Но мы всегда можем подстроить расписание под ваш график.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Можно ли перенести или отменить занятие?</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-body">
+                            Да, занятие можно перенести, предупредив минимум за 12 часов. 
+                            Я всегда иду навстречу — понимаю, что у школьников плотный график.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="cta-section reveal" id="contact">
+        <div class="cta-emoji">🌿</div>
+        <h2>Запишитесь на бесплатный пробный урок</h2>
+        <p>
+            Познакомимся, определим ваш уровень и составим план подготовки. 
+            Без обязательств — просто разговор о вашей цели.
+        </p>
+        <a href="https://t.me/username" class="cta-btn" target="_blank">
+            ✍️ Написать в Telegram
+        </a>
+        <div class="cta-note">
+            Или позвоните: <strong>+7 (XXX) XXX-XX-XX</strong> · WhatsApp тоже доступен
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">🌿</div>
+                        <span>Биология с [Имя]</span>
+                    </a>
+                    <p>
+                        Репетитор по биологии. Учитель высшей категории, эксперт ЕГЭ. 
+                        Помогаю ученикам 5-11 классов полюбить биологию и сдать экзамены на высокие баллы.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Telegram">✈️</a>
+                        <a href="#" class="social-link" title="WhatsApp">💬</a>
+                        <a href="#" class="social-link" title="VK">🔵</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <a href="#about">Обо мне</a>
+                    <a href="#program">Программа</a>
+                    <a href="#pricing">Цены</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a>
+                    <a href="mailto:email@example.com">email@example.com</a>
+                    <a href="#">Telegram: @username</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 [Имя Фамилия] · Репетитор по биологии · ИП [Фамилия И.О.] · ИНН XXXXXXXXXXXX
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to contact
+        function scrollToContact() {
+            document.querySelector('#contact').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    </script>
+</body>
+</html>
